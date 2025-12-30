@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "PN7161A1HN")(type "KiCad")(uri "${PROJECT_RESOURCES}/PN7161A1HN.kicad_sym")(options "")(descr ""))
+  (lib (name "DXW21BN2511NL")(type "KiCad")(uri "${PROJECT_RESOURCES}/DXW21BN2511NL.kicad_sym")(options "")(descr ""))
+)

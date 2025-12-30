@@ -88,22 +88,22 @@ void resetToMainMenu();
 
 // Save some element references for direct access
 //<Save_References !Start!>
-gslc_tsElemRef* batteryChrgTxt    = NULL;
-gslc_tsElemRef* m_pBLEselectButtonTxt= NULL;
-gslc_tsElemRef* m_pElemBtn10      = NULL;
+gslc_tsElemRef* batteryChrgTxt = NULL;
+gslc_tsElemRef* m_pBLEselectButtonTxt = NULL;
+gslc_tsElemRef* m_pElemBtn10 = NULL;
 gslc_tsElemRef* m_pElemListbox_IR = NULL;
-gslc_tsElemRef* m_pElemListbox_SubGHz= NULL;
-gslc_tsElemRef* m_pElemListbox_WiFi= NULL;
-gslc_tsElemRef* m_pElemOutTxt1    = NULL;
-gslc_tsElemRef* m_pIRselectButtonTxt= NULL;
-gslc_tsElemRef* m_pListSlider_IR  = NULL;
-gslc_tsElemRef* m_pListSlider_SubGHz= NULL;
-gslc_tsElemRef* m_pListSlider_WiFi= NULL;
-gslc_tsElemRef* m_pSettingsVibroButtonTxt= NULL;
-gslc_tsElemRef* m_pSubGHzJammingButton= NULL;
-gslc_tsElemRef* m_pWiFiDeauthButtonTxt= NULL;
-gslc_tsElemRef* m_pWiFiDeauthButtonTxt16_18= NULL;
-gslc_tsElemRef* m_pWiFiRickButtonTxt= NULL;
+gslc_tsElemRef* m_pElemListbox_SubGHz = NULL;
+gslc_tsElemRef* m_pElemListbox_WiFi = NULL;
+gslc_tsElemRef* m_pElemOutTxt1 = NULL;
+gslc_tsElemRef* m_pIRselectButtonTxt = NULL;
+gslc_tsElemRef* m_pListSlider_IR = NULL;
+gslc_tsElemRef* m_pListSlider_SubGHz = NULL;
+gslc_tsElemRef* m_pListSlider_WiFi = NULL;
+gslc_tsElemRef* m_pSettingsVibroButtonTxt = NULL;
+gslc_tsElemRef* m_pSubGHzJammingButton = NULL;
+gslc_tsElemRef* m_pWiFiDeauthButtonTxt = NULL;
+gslc_tsElemRef* m_pWiFiDeauthButtonTxt16_18 = NULL;
+gslc_tsElemRef* m_pWiFiRickButtonTxt = NULL;
 //<Save_References !End!>
 
 // Define debug message function
@@ -128,7 +128,7 @@ bool CbBtnCommon(void* pvGui, void* pvElemRef, gslc_teTouch eTouch, int16_t nX, 
     if (eTouch == GSLC_TOUCH_UP_IN) {
         // From the element's ID we can determine which button was pressed.
         switch (pElem->nId) {
-//<Button Enums !Start!>
+                //<Button Enums !Start!>
             case Base_Button_home:
                 gslc_ElemSetTxtStr(&m_gui, m_pElemOutTxt1, "Main Menu");
                 gslc_SetPageCur(&m_gui, E_PG_MAIN);
@@ -241,6 +241,7 @@ bool CbBtnCommon(void* pvGui, void* pvElemRef, gslc_teTouch eTouch, int16_t nX, 
                 break;
             case SubGHz_Button_transmit:
                 subGHzTools.transmitRaw(1);
+                // currentSubGHzAppMode = TRANSMIT_RAW;
                 break;
             case WiFi_Button_rickRollBeacon:
                 if (beaconSpamEnabled == false) {
@@ -364,7 +365,7 @@ bool CbBtnCommon(void* pvGui, void* pvElemRef, gslc_teTouch eTouch, int16_t nX, 
             case HandshakeCapture_Button_exit:
                 gslc_PopupHide(&m_gui);
                 break;
-//<Button Enums !End!>
+                //<Button Enums !End!>
             default:
                 break;
         }
@@ -390,7 +391,7 @@ bool CbListbox(void* pvGui, void* pvElemRef, int16_t nSelId) {
 
     // From the element's ID we can determine which listbox was active.
     switch (pElem->nId) {
-//<Listbox Enums !Start!>
+            //<Listbox Enums !Start!>
 
         case WiFi_Listbox_networks:
             if (nSelId != XLISTBOX_SEL_NONE) {
@@ -407,7 +408,7 @@ bool CbListbox(void* pvGui, void* pvElemRef, int16_t nSelId) {
                 gslc_ElemXListboxGetItem(&m_gui, pElemRef, nSelId, acTxt, MAX_STR);
             }
             break;
-//<Listbox Enums !End!>
+            //<Listbox Enums !End!>
         default:
             break;
     }
@@ -425,7 +426,7 @@ bool CbSlidePos(void* pvGui, void* pvElemRef, int16_t nPos) {
 
     // From the element's ID we can determine which slider was updated.
     switch (pElem->nId) {
-//<Slider Enums !Start!>
+            //<Slider Enums !Start!>
         case WiFi_Listscroll_networks:
             // Fetch the slider position
             nVal = gslc_ElemXSliderGetPos(pGui, m_pListSlider_WiFi);
@@ -444,7 +445,7 @@ bool CbSlidePos(void* pvGui, void* pvElemRef, int16_t nPos) {
             // Update the textbox scroll position
             gslc_ElemXListboxSetScrollPos(pGui, m_pElemListbox_IR, nVal);
             break;
-//<Slider Enums !End!>
+            //<Slider Enums !End!>
         default:
             break;
     }

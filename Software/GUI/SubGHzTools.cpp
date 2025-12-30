@@ -70,7 +70,7 @@ void SubGHzTools::init() {
     // Set the RF switch pins for both CC1101 modules
     pinMode(CC1101_A_RF_Switch, OUTPUT);
     pinMode(CC1101_B_RF_Switch, OUTPUT);
-    digitalWrite(CC1101_A_RF_Switch, LOW);
+    digitalWrite(CC1101_A_RF_Switch, HIGH);
     digitalWrite(CC1101_B_RF_Switch, LOW);
     Serial.println("RF switch pins set to HIGH");
 
@@ -129,6 +129,9 @@ void SubGHzTools::stopJamming() {
     // Set jamming mode to 0
     jammingMode = 0;
     currentMode = SubGHz_IDLE;
+
+    // Clear the sending buffer
+    memset(CC1101_sendingbuffer, 0, sizeof(CC1101_sendingbuffer));
 }
 
 void SubGHzTools::runAction() {
@@ -161,6 +164,9 @@ void SubGHzTools::setFrequency(float freq) {
 void SubGHzTools::captureRaw(int sampleInterval = 1) {
     // Capture raw data from the CC1101 module
     setting = sampleInterval;
+
+    // Clear the recording buffer
+    memset(CC1101_bigrecordingbuffer, 0, sizeof(CC1101_bigrecordingbuffer));
 
     Serial.println("Capturing RAW data from CC1101 module...");
 

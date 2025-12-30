@@ -44,8 +44,8 @@ class SubGHzTools {
     int CC1101_B_gdo0 = 11;
     int CC1101_B_RF_Switch = 12;
 
-    int CC1101_gdo0 = 11;
-    int CC1101_RF_Switch = 12;
+    int CC1101_gdo0 = 9;
+    int CC1101_RF_Switch = 10;
 
     bool CC1101_A_initialised = false;
 
